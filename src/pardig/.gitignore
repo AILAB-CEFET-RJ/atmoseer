@@ -1,0 +1,6 @@
+pardig-bruto/
+pardig-lr/
+pardig-nrt/
+pardig-*-grade-era5/
+*.part
+__pycache__/
