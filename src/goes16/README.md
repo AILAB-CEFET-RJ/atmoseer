@@ -26,6 +26,56 @@ Make sure to set up AWS CLI credentials and install dependencies like `s3fs`, `x
 
 ---
 
+## GLM-L2-LCFA: aquisição reutilizável de flashes
+
+`src.goes16.glm_lcfa` oferece a parte de aquisição e leitura dos produtos de
+lightning do GOES, sem impor recorte geográfico, janelas de radar ou agregação.
+Assim, um projeto consumidor decide a seleção causal e espacial depois de ler
+os flashes.
+
+O intervalo é UTC, *timezone-aware* e semiaberto (`[início, fim)`). A listagem
+retorna os instantes de início e fim que constam no nome oficial do produto.
+O cache padrão fica em `$ATMOSEER_DATA_DIR/goes16/GLM/lcfa` (ou
+`./data/goes16/GLM/lcfa`); também pode ser passado explicitamente. Downloads
+terminam em arquivo temporário e são promovidos atomicamente, portanto uma
+execução interrompida pode ser repetida sem limpar diretórios. A cada chamada,
+`provenance.jsonl` registra produto, satélite, caminho NOAA, caminho local,
+cobertura e se o arquivo já veio do cache.
+
+```python
+from datetime import datetime, timezone
+
+from src.goes16.glm_lcfa import (
+    download_lcfa_files,
+    list_lcfa_files,
+    read_lcfa_flashes,
+)
+
+utc = timezone.utc
+begin = datetime(2022, 1, 1, 0, 0, tzinfo=utc)
+end = datetime(2022, 1, 1, 1, 0, tzinfo=utc)
+
+# G16, G17, G18 e G19 são aceitos conforme seus buckets NOAA públicos.
+remote_files = list_lcfa_files(begin, end, satellite="G16")
+cached_files = download_lcfa_files(remote_files, max_workers=8)
+
+flashes = read_lcfa_flashes(cached_files[0].local_path)
+# Uma linha por flash: flash_lat, flash_lon, flash_energy,
+# flash_quality_flag e os demais campos flash_* disponíveis no produto.
+# Os offsets de tempo são convertidos para timestamps UTC quando têm unidades CF.
+```
+
+O dataframe preserva os metadados do arquivo em `flashes.attrs`, incluindo
+`time_coverage_start`, `time_coverage_end` e `source_file`. O consumidor deve
+filtrar `flash_quality_flag`, associar os flashes aos instantes do radar e
+agregá-los nas janelas/estações que lhe forem adequadas.
+
+Para usar a biblioteca de um checkout do AtmoSeer em outro projeto, instale ou
+inclua esse checkout no ambiente Python e mantenha `src` importável. Por
+exemplo, a partir da raiz do AtmoSeer: `PYTHONPATH=. python seu_script.py`.
+Defina `ATMOSEER_DATA_DIR=/home/ebezerra/ailab/rionowcast_data` se quiser que
+o cache compartilhado seja mantido fora do repositório.
+
 ## 📦 GOES-16 Feature Extractor
 
 This module provides feature engineering routines to extract physically meaningful variables from GOES-16 ABI satellite imagery. These features can be used to support precipitation nowcasting models.
