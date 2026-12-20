@@ -537,7 +537,7 @@ def main():
     http_url = (
         "https://gpm1.gesdisc.eosdis.nasa.gov/opendap/hyrax/GPM_L3/GPM_3IMERGHH.07"
     )
-    data_dir = f"{root_dir}/data/GPM"
+    data_dir = os.path.join(os.getenv("ATMOSEER_DATA_DIR", f"{root_dir}/data"), "GPM")
     flog = f"{run_dir}/gpm_update_log.txt"
 
     level = "info"

@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 # Training: Python and GOES-R Imagery: Script 17 - Level 2 Products (RRQPE) and Data Accumulation
 # -----------------------------------------------------------------------------------------------------------
 # Required modules
@@ -295,14 +296,14 @@ def main(argv):
         )
 
     df.to_csv(
-        "./data/goes16/data_" + index_name + "_" + date_to_retrieve_data + ".csv",
+        _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/data_') + index_name + "_" + date_to_retrieve_data + ".csv",
         index=False,
     )
 
 
 if __name__ == "__main__":
-    temp_dir = "./data/goes16/temp"
-    output = "./data/goes16/Animation"
+    temp_dir = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/temp')
+    output = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/Animation')
     # yyyymmdd = '20201217'
     product_name = "ABI-L2-DSIF"
 

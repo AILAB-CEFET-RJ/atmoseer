@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import os
 from pathlib import Path
 
@@ -31,7 +32,7 @@ def get_estacao_posicoes(codibge="3304557"):
     return posicoes
 
 
-def calcular_chuva_por_estacao(raw_folder="data/ws/cemaden/raw/"):
+def calcular_chuva_por_estacao(raw_folder=_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'ws/cemaden/raw/')):
     chuva_total = {}
     for file in os.listdir(raw_folder):
         if file.endswith(".parquet"):

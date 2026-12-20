@@ -9,6 +9,7 @@ Uso:
 Exemplo:
     python src/surface_stations/analisar_dados_ana.py 2141006
 """
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 
 import pandas as pd
 import sys
@@ -19,7 +20,7 @@ def analisar_estacao(codigo_estacao):
     """Analisa dados de uma estação"""
     
     # Caminho do arquivo
-    arquivo = f'data/ws/ana/{codigo_estacao}.parquet'
+    arquivo = f'{_atmoseer_os.environ.get("ATMOSEER_DATA_DIR", "data")}/ws/ana/{codigo_estacao}.parquet'
     
     # Verificar se existe
     if not os.path.exists(arquivo):
@@ -127,7 +128,7 @@ def main():
         print("\nEstacoes disponiveis:")
         
         # Listar arquivos na pasta
-        data_dir = 'data/ws/ana'
+        data_dir = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'ws/ana')
         if os.path.exists(data_dir):
             arquivos = [f.replace('.parquet', '') for f in os.listdir(data_dir) if f.endswith('.parquet')]
             if arquivos:

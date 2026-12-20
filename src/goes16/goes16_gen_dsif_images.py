@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import os
 from datetime import datetime  # Basic Dates and time types
 
@@ -156,8 +157,8 @@ def build_image_from_projection(projection_filename, var, dtime):
 
 
 if __name__ == "__main__":
-    input_folder = "./data/goes16/goes16_dsif/"
-    output_folder = "./data/goes16/goes16_dsif_imgs/"
+    input_folder = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/goes16_dsif/')
+    output_folder = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/goes16_dsif_imgs/')
 
     # Get the list of file names in the folder
     file_names = [

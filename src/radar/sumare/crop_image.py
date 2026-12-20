@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from PIL import Image
+from config import globals
 
 
 def list_files_pathlib(path=Path("."), arq=[]):
@@ -31,7 +32,7 @@ def list_files_pathlib(path=Path("."), arq=[]):
 # Specify the directory path you want to start from
 
 arq1 = []
-directory_path = Path("./data/radar_sumare")
+directory_path = Path(globals.SUMARE_DATA_DIR)
 list_files_pathlib(directory_path, arq1)
 
 print(arq1)

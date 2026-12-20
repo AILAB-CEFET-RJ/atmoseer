@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 import xarray as xr
+from config import globals
 
 station_ids_for_goes16 = {
     "A652": {"latitude": -22.98833333, "longitude": -43.19055555},
@@ -113,12 +114,12 @@ def pre_process_tpw_product(path, station_id):
     nc_files = glob.glob("*GLM-L2-LCFA*")
     nc_files = sorted(nc_files)
 
-    parquet_dir = "data/parquet_files"
+    parquet_dir = globals.data_path("parquet_files")
 
     if not os.path.exists(parquet_dir):
         os.makedirs(parquet_dir)
 
-    parquet_path = f"data/parquet_files/glm_{station_id}_preprocessed_file.parquet"
+    parquet_path = globals.data_path("parquet_files", f"glm_{station_id}_preprocessed_file.parquet")
 
     batch_size = 1000
     total_files = len(nc_files)
@@ -168,7 +169,7 @@ def main(argv):
     )
     args = parser.parse_args(argv[1:])
 
-    directory = "data/goes16/glm_files"
+    directory = globals.data_path("goes16", "glm_files")
 
     station_id = args.station_id
 

@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import math
 import os
 
@@ -44,11 +45,11 @@ def get_radar_data(station_name, met):
 
     if station_name in STATION_NAMES_FOR_RJ:
         if met:
-            df = pd.read_csv("./data/landing/" + station_name + ".csv")  # COR
+            df = pd.read_csv(_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'landing/') + station_name + ".csv")  # COR
         else:
-            df = pd.read_csv("./data/landing/plv/" + station_name + ".csv")
+            df = pd.read_csv(_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'landing/plv/') + station_name + ".csv")
     else:
-        df = pd.read_parquet("./data/inmet-data/" + station_name + ".parquet")
+        df = pd.read_parquet(_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'inmet-data/') + station_name + ".parquet")
     df["reflect"] = np.nan
     vlat = df_local["VL_LATITUDE"].iloc[0]
     vlon = df_local["VL_LONGITUDE"].iloc[0]
@@ -70,7 +71,7 @@ def get_radar_data(station_name, met):
                 + df1["Hora"].iloc[0][3:5]
             )
             caminho = (
-                "./data/radar_sumare/"
+                _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'radar_sumare/')
                 + df1["Dia"].iloc[0][:4]
                 + "/"
                 + df1["Dia"].iloc[0][5:7]
@@ -93,7 +94,7 @@ def get_radar_data(station_name, met):
                 + str(df1["HR_MEDICAO"].iloc[0]).zfill(4)[2:4]
             )
             caminho = (
-                "./data/radar_sumare/"
+                _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'radar_sumare/')
                 + df1["DT_MEDICAO"].iloc[0][:4]
                 + "/"
                 + df1["DT_MEDICAO"].iloc[0][5:7]
@@ -135,7 +136,7 @@ def get_radar_data(station_name, met):
                 + str(int(df1["Hora"].iloc[0][3:5]) + 1).zfill(2)
             )
             caminho = (
-                "./data/radar_sumare/"
+                _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'radar_sumare/')
                 + df1["Dia"].iloc[0][:4]
                 + "/"
                 + df1["Dia"].iloc[0][5:7]

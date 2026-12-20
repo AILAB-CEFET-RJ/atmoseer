@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import pickle
 
 import matplotlib.pyplot as plt
@@ -68,7 +69,7 @@ def report_results(cm, y_true, y_pred, title=None):
 
 
 def train_and_test_classifier(pipeline_id):
-    filename = f"../data/datasets/{pipeline_id}.pickle"
+    filename = f"{_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', '../data')}/datasets/{pipeline_id}.pickle"
     print(f"Loading train/val/test datasets from {filename}.")
     file = open(filename, "rb")
     (X_train, y_train, X_val, y_val, X_test, y_test) = pickle.load(file)

@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import re
 from pathlib import Path
 
@@ -22,7 +23,7 @@ class AlertarioParser:
 
     def get_region_of_interest(self) -> dict:
         ds = xr.open_dataset(
-            "./data/reanalysis/ERA5-single-levels/monthly_data/RJ_2018_1.nc"
+            _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'reanalysis/ERA5-single-levels/monthly_data/RJ_2018_1.nc')
         )
         lats = ds.latitude.values
         lons = ds.longitude.values

@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import argparse
 import sys
 
@@ -73,7 +74,7 @@ def preprocess_gauge_station(station_id, df, output_folder):
 
 
 def preprocess_all_gauge_stations(output_folder):
-    alertario_stations_filename = "./data/ws/alertario_stations.parquet"
+    alertario_stations_filename = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'ws/alertario_stations.parquet')
     df_alertario_stations = pd.read_parquet(alertario_stations_filename)
     for index, row in df_alertario_stations.iterrows():
         station_id = row["estacao_desc"]
@@ -81,7 +82,7 @@ def preprocess_all_gauge_stations(output_folder):
             continue
         print(f"Fusing data for gauge station {station_id}")
         df_station = pd.read_parquet(
-            "./data/ws/alertario/rain_gauge_era5_fused/" + station_id + ".parquet"
+            _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'ws/alertario/rain_gauge_era5_fused/') + station_id + ".parquet"
         )
         preprocess_gauge_station(station_id, df_station, output_folder=output_folder)
 
@@ -104,8 +105,8 @@ def main(argv):
         parser.print_help()
         sys.exit(2)
 
-    input_folder = "./data/ws/alertario/rain_gauge_era5_fused/"
-    output_folder = "./data/ws/alertario/rain_gauge_era5_fused/"
+    input_folder = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'ws/alertario/rain_gauge_era5_fused/')
+    output_folder = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'ws/alertario/rain_gauge_era5_fused/')
 
     if station_id == "all":
         preprocess_all_gauge_stations(output_folder)

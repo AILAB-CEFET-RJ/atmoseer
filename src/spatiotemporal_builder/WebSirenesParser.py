@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import os
 import re
 from pathlib import Path
@@ -27,7 +28,7 @@ class WebSireneSchema(pa.DataFrameModel):
 
 class WebSirenesParser:
     websirenes_defesa_civil_path = (
-        Path(__file__).parent.parent.parent / "data/ws" / "websirenes_defesa_civil"
+        Path(__file__).parent.parent.parent / _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'ws') / "websirenes_defesa_civil"
     )
 
     def list_files(self) -> list[str]:

@@ -1,7 +1,7 @@
 # === AtmoSeer Makefile ===
 
 # Diretório base para os dados
-DATA_DIR=data
+DATA_DIR ?= $(if $(ATMOSEER_DATA_DIR),$(ATMOSEER_DATA_DIR),data)
 
 # Diretório base para o código-fonte
 SRC_DIR=src
@@ -93,7 +93,7 @@ alerta-rio-process:
 
 # === Clean Outputs ===
 clean:
-	rm -rf $(DATA_DIR)/goes16/features/*
+	rm -rf "$(DATA_DIR)/goes16/features/"*
 
 .PHONY: format lint lint-fix pre-commit-install
 

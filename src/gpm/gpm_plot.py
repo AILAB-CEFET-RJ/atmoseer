@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import os
 
 import cartopy.crs as ccrs
@@ -75,6 +76,6 @@ def create_imerg_animation(input_dir, output_file):
 
 
 # Example usage
-input_directory = "./data/GPM/2024"
+input_directory = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'GPM/2024')
 output_animation = "./imerg_animation.mp4"
 create_imerg_animation(input_directory, output_animation)

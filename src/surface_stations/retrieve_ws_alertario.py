@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import datetime
 import getopt
 import os
@@ -23,7 +24,7 @@ def corrige_txt(station_name, years, months):
     for year in years:
         for month in months:
             file = (
-                "../data/RAW_data/COR/meteorologica/"
+                _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', '../data'), 'RAW_data/COR/meteorologica/')
                 + station_name
                 + "_"
                 + year
@@ -33,11 +34,11 @@ def corrige_txt(station_name, years, months):
             if os.path.exists(file):
                 fin = open(file, "rt")
                 if not os.path.exists(
-                    "../data/RAW_data/COR/meteorologica/aux_" + station_name
+                    _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', '../data'), 'RAW_data/COR/meteorologica/aux_') + station_name
                 ):
-                    os.mkdir("../data/RAW_data/COR/meteorologica/aux_" + station_name)
+                    os.mkdir(_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', '../data'), 'RAW_data/COR/meteorologica/aux_') + station_name)
                 fout = open(
-                    "../data/RAW_data/COR/meteorologica/aux_"
+                    _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', '../data'), 'RAW_data/COR/meteorologica/aux_')
                     + station_name
                     + "/"
                     + station_name
@@ -76,7 +77,7 @@ def import_data(station_name, years, months, arg_end):
         check = 0
         for month in months:
             texto = (
-                "../data/RAW_data/COR/meteorologica/aux_"
+                _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', '../data'), 'RAW_data/COR/meteorologica/aux_')
                 + station_name
                 + "/"
                 + station_name
@@ -143,7 +144,7 @@ def import_data(station_name, years, months, arg_end):
     for year in ano1:
         for month in mes1:
             texto = (
-                "../data/RAW_data/COR/meteorologica/aux_"
+                _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', '../data'), 'RAW_data/COR/meteorologica/aux_')
                 + station_name
                 + "/"
                 + station_name
@@ -225,7 +226,7 @@ def import_data(station_name, years, months, arg_end):
     df["Hora"] = df["Hora"].astype(str).str.zfill(2) + ":00:00"
 
     df["estacao"] = station_name
-    df.to_csv("../data/landing/" + station_name + ".csv")
+    df.to_csv(_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', '../data'), 'landing/') + station_name + ".csv")
     data_aux = df
     del df, data2
     return data_aux

@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import argparse
 import os
 import sys
@@ -249,10 +250,10 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    root_path = "./data/"
-    path_goes16 = "./data/goes16/dsif/"
-    path_sbgl = "./data/sbgl/SBGL_indices_1997_2023.parquet.gzip"
-    era5_path = "./data/ERA5/RJ_1997_2024.nc"
+    root_path = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), '')
+    path_goes16 = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/dsif/')
+    path_sbgl = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'sbgl/SBGL_indices_1997_2023.parquet.gzip')
+    era5_path = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'ERA5/RJ_1997_2024.nc')
     main(sys.argv)
 
 # python plot_dsif_series.py -b 20200101 -e 20200131 -lat -22.8089 -lon -43.2436 -i cape

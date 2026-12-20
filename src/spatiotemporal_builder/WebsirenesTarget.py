@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import os
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -49,10 +50,10 @@ class SpatioTemporalFeatures:
             self.features_path.mkdir()
 
         self.era5_single_levels_path = (
-            Path(__file__).parent.parent.parent / "data/reanalysis/ERA5-single-levels"
+            Path(__file__).parent.parent.parent / _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'reanalysis/ERA5-single-levels')
         )
         self.era5_pressure_levels_path = (
-            Path(__file__).parent.parent.parent / "data/reanalysis/ERA5-pressure-levels"
+            Path(__file__).parent.parent.parent / _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'reanalysis/ERA5-pressure-levels')
         )
 
         self.websirenes_square = websirenes_square

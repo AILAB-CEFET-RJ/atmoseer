@@ -5,6 +5,7 @@ import os
 import numpy as np
 import pandas as pd
 from PIL import Image
+from config import globals
 
 
 def rgb_distance(c1, c2):
@@ -75,7 +76,7 @@ def get_radar_data(inicio, fim, frequencia, latitude, longitude):
         hour = datetime_str[11:13]
         minute = datetime_str[14:16]
         file = year + "_" + month + "_" + day + "_" + hour + "_" + minute + ".png"
-        file_path = "./data/radar_sumare/" + year + "/" + month + "/" + day + "/" + file
+        file_path = os.path.join(globals.SUMARE_DATA_DIR, year, month, day, file)
 
         if os.path.exists(file_path):
             print(file_path)
@@ -131,4 +132,4 @@ if __name__ == "__main__":
     radar_data = get_radar_data(
         args.inicio, args.fim, args.frequencia, args.latitude, args.longitude
     )
-    radar_data.to_parquet("./data/radar_sumare/radar_data.parquet")
+    radar_data.to_parquet(os.path.join(globals.SUMARE_DATA_DIR, "radar_data.parquet"))

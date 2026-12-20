@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 from datetime import timedelta
 from pathlib import Path
 
@@ -112,7 +113,7 @@ if __name__ == "__main__":
     year = timestamp.year
     month = timestamp.month
     ds = xr.open_dataset(
-        f"./data/reanalysis/ERA5-single-levels/monthly_data/RJ_{year}_{month}.nc"
+        f"{_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data')}/reanalysis/ERA5-single-levels/monthly_data/RJ_{year}_{month}.nc"
     )
     print("xr.Dataset:")
     print(ds)

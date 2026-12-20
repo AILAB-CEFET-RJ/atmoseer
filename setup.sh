@@ -48,12 +48,13 @@ conda env create -f "$ENV_FILE" || {
 # === Create required data directories ===
 
 echo "Creating data directories..."
-mkdir -p ./data/ws \
-         ./data/as \
-         ./data/NWP/ERA5 \
-         ./data/datasets \
-         ./data/GPM \
-         ./data/goes16
+data_root="${ATMOSEER_DATA_DIR:-./data}"
+mkdir -p "$data_root/ws" \
+         "$data_root/as" \
+         "$data_root/NWP/ERA5" \
+         "$data_root/datasets" \
+         "$data_root/GPM" \
+         "$data_root/goes16"
 
 echo "Data directory setup complete."
 

@@ -6,6 +6,29 @@ AtmoSeer is a set of Python scripts for downloading, processing, and analyzing a
 
 ## Installation
 
+### Data paths
+
+Selected data pipelines can use an external data directory by setting
+`ATMOSEER_DATA_DIR`, and the GLM downloader's temporary downloads can be
+configured independently with `ATMOSEER_DOWNLOADS_DIR`. For example:
+
+```bash
+export ATMOSEER_DATA_DIR=/path/to/atmoseer-data
+export ATMOSEER_DOWNLOADS_DIR=/path/to/atmoseer-downloads
+```
+
+When unset, these default to `./data` and `./downloads`. Per-source environment
+variables such as `SUMARE_DATA_DIR` and `GOES16_DATA_DIR` override the root;
+check your environment and any `.env` loader for existing overrides. The
+variables are read from the process environment; AtmoSeer does not load `.env`
+automatically. Paths are resolved relative to the working directory if relative.
+
+The shared configuration and scripts support the external root for their
+standard `data/` paths. Per-source settings take precedence where supported.
+Legacy notebooks, example commands, and paths supplied explicitly on the
+command line may still point to `data/` and must be reviewed individually.
+Existing datasets are not moved by this configuration.
+
 
 ### 1. Clone the repository
 

@@ -19,7 +19,7 @@ lon_min, lon_max = globals.lon_min, globals.lon_max
 lat_min, lat_max = globals.lat_min, globals.lat_max
 
 # Directories
-output_directory = "data/goes16/GLM/"
+output_directory = globals.data_path("goes16", "GLM")
 temp_directory = os.path.join(output_directory, "temp")
 final_directory = os.path.join(output_directory, "aggregated_data")
 

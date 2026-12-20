@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import argparse
 import os  # Miscellaneous operating system interfaces
 import sys
@@ -42,7 +43,7 @@ def download_data_for_a_day(
     """
 
     # Directory to temporarily store each downloaded full disk file.
-    temp_dir = "./data/goes16/temp"
+    temp_dir = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/temp')
 
     # Initial time and date
     yyyy = datetime.strptime(yyyymmdd, "%Y%m%d").strftime("%Y")
@@ -165,7 +166,7 @@ def main(argv):
 
     # Load Station Data
     stations_of_interest = dict()
-    stations_filename = "./data/ws/WeatherStations.csv"
+    stations_filename = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'ws/WeatherStations.csv')
     df_stations = pd.read_csv(stations_filename)
     for wsoi_id in INMET_WEATHER_STATION_IDS:
         row = df_stations[df_stations["STATION_ID"] == wsoi_id].iloc[0]

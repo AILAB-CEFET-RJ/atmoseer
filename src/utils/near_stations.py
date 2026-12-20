@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 from math import asin, cos, sqrt
 
 import pandas as pd
@@ -10,7 +11,7 @@ def myFunc2(e):
 def prox(nome, num):
     lugar = []
     result = []
-    aux1 = pd.read_csv("../data/estacoes_local.csv")
+    aux1 = pd.read_csv(_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', '../data'), 'estacoes_local.csv'))
     aux = aux1[~aux1["files"].isin([nome])]
     del aux["Unnamed: 0"]
     for loc in aux["DC_NOME"]:

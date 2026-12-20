@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 from pathlib import Path
 
 import pandas as pd
@@ -13,7 +14,7 @@ class INMETSchema(pa.DataFrameModel):
 
 
 class INMETParser:
-    inmet_path = Path(__file__).parent.parent.parent / "data/ws/inmet"
+    inmet_path = Path(__file__).parent.parent.parent / _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'ws/inmet')
 
     def list_files(self) -> list[str]:
         return [x.name for x in self.inmet_path.glob("*.gzip")]

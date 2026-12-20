@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import logging
 import os
 import sys
@@ -11,7 +12,7 @@ from utils.util import split_filename
 
 def main(argv):
     # Set the folder containing the DSI files
-    input_folder_path = "./data/goes16/DSI"
+    input_folder_path = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/DSI')
 
     dsi_variable_names = ["CAPE", "LI", "TT", "SI", "KI"]
 

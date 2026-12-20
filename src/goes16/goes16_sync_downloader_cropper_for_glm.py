@@ -12,6 +12,7 @@ import netCDF4 as nc
 import numpy as np
 import s3fs
 from netCDF4 import Dataset
+from config import globals
 
 # Lock to synchronize access to shared resources
 download_lock = threading.Lock()
@@ -25,9 +26,9 @@ cropped_dict_lock = threading.Lock()  # Initialize the lock
 ########################################################################
 
 # Output directories
-output_directory = "data/goes16/glm_files/"
-temp_directory = "data/goes16/temp_glm_files/"
-final_directory = "data/goes16/aggregated_glm_files/"
+output_directory = globals.data_path("goes16", "glm_files")
+temp_directory = globals.data_path("goes16", "temp_glm_files")
+final_directory = globals.data_path("goes16", "aggregated_glm_files")
 
 # print(f"Processing {remote_path}")
 lat_max, lon_max = (
@@ -296,7 +297,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--download_dir",
         type=str,
-        default="./downloads",
+        default=globals.DOWNLOADS_DIR,
         help="Directory to (temporarily) save downloaded FD files",
     )
     parser.add_argument(
@@ -325,7 +326,6 @@ if __name__ == "__main__":
     ignored_months = args.ignored_months
 
     start_time = time.time()  # Record the start time
-    download_dir = "./downloads"
     if not os.path.exists(download_dir):
         os.makedirs(download_dir)
     process_goes16_data_for_period(

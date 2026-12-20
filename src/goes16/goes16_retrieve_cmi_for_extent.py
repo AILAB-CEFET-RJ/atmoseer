@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 # Download data from aws
 # -----------------------------------------------------------------------------------------------------------
 # Required modules
@@ -103,7 +104,7 @@ def download_data_for_a_day(
     """
 
     # Directory to temporarily store each downloaded full disk file.
-    TEMP_DIR = "data/goes16"
+    TEMP_DIR = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'goes16')
 
     # Initial time and date
     yyyy = datetime.strptime(yyyymmdd, "%Y%m%d").strftime("%Y")
@@ -209,7 +210,7 @@ def main(argv):
 
     extent = [lon_min, lat_min, lon_max, lat_max]
 
-    dest_path = "data/goes16"
+    dest_path = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'goes16')
 
     args = parser.parse_args()
     start_date = args.date_ini
@@ -224,7 +225,7 @@ def main(argv):
     start_datetime = datetime.strptime(start_date, "%Y-%m-%d")
     end_datetime = datetime.strptime(end_date, "%Y-%m-%d")
 
-    folder_path = "data/goes16"
+    folder_path = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'goes16')
 
     # Verifica se a pasta existe
     if not os.path.exists(folder_path):

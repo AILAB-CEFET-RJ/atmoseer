@@ -1,6 +1,7 @@
 """
 This script merges the train/val/test datasets from two or more user-specified weather stations
 """
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 
 import argparse
 import pickle
@@ -112,12 +113,12 @@ def main(argv):
     augmented_y_val = wsoi_y_val
 
     if wsoi_id in INMET_WEATHER_STATION_IDS:
-        stations_filename = "./data/ws/WeatherStations.csv"
+        stations_filename = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'ws/WeatherStations.csv')
         df_stations = pd.read_csv(stations_filename)
         row = df_stations[df_stations["STATION_ID"] == wsoi_id].iloc[0]
         wsoi_lat_lon = (row["VL_LATITUDE"], row["VL_LONGITUDE"])
     elif wsoi_id in ALERTARIO_WEATHER_STATION_IDS:
-        stations_filename = "./data/ws/alertario_stations.parquet"
+        stations_filename = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'ws/alertario_stations.parquet')
         df_stations = pd.read_parquet(stations_filename)
         row = df_stations[df_stations["estacao_desc"] == wsoi_id].iloc[0]
         wsoi_lat_lon = (row["latitude"], row["longitude"])

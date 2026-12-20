@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 from typing import Optional
 
 import numpy as np
@@ -368,7 +369,7 @@ if __name__ == "__main__":
 
     era5_square = ERA5Square()
     ds = xr.open_dataset(
-        f"./data/reanalysis/ERA5-single-levels/monthly_data/RJ_{year}_{month}.nc"
+        f"{_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data')}/reanalysis/ERA5-single-levels/monthly_data/RJ_{year}_{month}.nc"
     )
     ds = ds.sel(valid_time=timestamp)
     lats = ds.latitude.values
@@ -407,7 +408,7 @@ if __name__ == "__main__":
     ds.close()
 
     ds = xr.open_dataset(
-        f"./data/reanalysis/ERA5-pressure-levels/monthly_data/RJ_{year}_{month}.nc"
+        f"{_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data')}/reanalysis/ERA5-pressure-levels/monthly_data/RJ_{year}_{month}.nc"
     )
     ds = ds.sel(valid_time=timestamp)
     log.debug("pressure levels dataset:")

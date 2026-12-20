@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 # validate_features.py
 import argparse
 import os
@@ -12,7 +13,7 @@ def list_timestamps_from_dir(path):
     return set(f.split("_", 1)[1] for f in arquivos if "_" in f)
 
 
-def validate_presence(feature_dir, canais, base_raw_dir="data/goes16/CMI"):
+def validate_presence(feature_dir, canais, base_raw_dir=_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'goes16/CMI')):
     print(f"\n📁 Validando presença de arquivos em: {feature_dir}")
     for year_dir in sorted(Path(feature_dir).iterdir()):
         if not year_dir.is_dir():
@@ -67,7 +68,7 @@ def validate_netcdf_structure(feature_dir):
 
 
 def run_all(feature: str, canais: list):
-    feature_path = Path("data/goes16/features") / feature
+    feature_path = Path(_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'goes16/features')) / feature
     validate_presence(str(feature_path), canais)
     validate_netcdf_structure(str(feature_path))
 

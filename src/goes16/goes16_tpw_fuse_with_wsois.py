@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import os
 
 import pandas as pd
@@ -66,7 +67,7 @@ def hourly_average_with_nan_handling(df: pd.DataFrame):
 
 if __name__ == "__main__":
     # Set the folder containing the TPW parquet files
-    folder_path = "./data/goes16/tpw"
+    folder_path = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/tpw')
 
     # Initialize an empty list to store DataFrames
     dataframes = []
@@ -144,5 +145,5 @@ if __name__ == "__main__":
         print(df_wsoi.head(30))
 
         print(df_wsoi["tpw_value"].isna().sum())
-        df_wsoi.to_parquet(f"./data/goes16/wsoi/{wsoi_id}.parquet")
+        df_wsoi.to_parquet(f"{_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data')}/goes16/wsoi/{wsoi_id}.parquet")
         print("~~~")

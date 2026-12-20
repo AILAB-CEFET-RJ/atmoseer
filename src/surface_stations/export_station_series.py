@@ -9,6 +9,7 @@ PYTHONPATH=src python3 src/surface_stations/export_station_series.py \
   --format parquet \
   --output data/ws/export/station_15_20130101_20130103.parquet
 """
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 
 import argparse
 import sys
@@ -59,7 +60,7 @@ def main():
     parser.add_argument("--station-id", required=True, type=int, help="Station identifier (integer).")
     parser.add_argument("--start-date", required=True, help="Start date/time (DD/MM/YYYY HH:MM)")
     parser.add_argument("--end-date", required=True, help="End date/time (DD/MM/YYYY HH:MM)")
-    parser.add_argument("--data-dir", default="data/ws/full", help="Base directory containing partitioned WebSirene data.")
+    parser.add_argument("--data-dir", default=_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'ws/full'), help="Base directory containing partitioned WebSirene data.")
     parser.add_argument("--format", choices=["csv", "parquet"], default="parquet", help="Output format.")
     parser.add_argument(
         "--output",
@@ -116,7 +117,7 @@ def main():
 
     out_path = Path(args.output) if args.output else None
     if out_path is None:
-        out_dir = Path("data/ws/export")
+        out_dir = Path(_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'ws/export'))
         out_dir.mkdir(parents=True, exist_ok=True)
         start_tag = start_ts.strftime("%Y%m%d%H%M")
         end_tag = end_ts.strftime("%Y%m%d%H%M")

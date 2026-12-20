@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import logging
 
 import pandas as pd
@@ -7,7 +8,7 @@ from base_data_source import BaseDataSource
 
 class Era5ReanalisysDataSource(BaseDataSource):
     def get_data(self, station_id, initial_datetime, final_datetime):
-        df_stations = pd.read_csv("./data/ws/WeatherStations.csv")
+        df_stations = pd.read_csv(_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'ws/WeatherStations.csv'))
         row = df_stations[df_stations["STATION_ID"] == station_id].iloc[0]
         station_latitude = row["VL_LATITUDE"]
         station_longitude = row["VL_LONGITUDE"]

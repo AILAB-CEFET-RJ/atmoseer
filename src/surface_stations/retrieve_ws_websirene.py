@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import argparse
 import os
 import sys
@@ -471,7 +472,7 @@ def build_arg_parser():
     parser.add_argument("--start-date", required=True, help="Start date/time (DD/MM/YYYY HH:MM)")
     parser.add_argument("--end-date", required=True, help="End date/time (DD/MM/YYYY HH:MM)")
     parser.add_argument("--stations", default="all", help="Comma-separated station IDs or 'all'")
-    parser.add_argument("--output-dir", default="data/ws/full", help="Output directory for partitioned data")
+    parser.add_argument("--output-dir", default=_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'ws/full'), help="Output directory for partitioned data")
     parser.add_argument("--max-workers", type=int, default=DEFAULT_MAX_WORKERS, help="Concurrent workers (threads)")
     parser.add_argument("--rate-per-second", type=float, default=DEFAULT_RATE_PER_SECOND, help="Max requests per second")
     parser.add_argument("--block-size-days", type=int, default=1, help="Block size in days for processing")

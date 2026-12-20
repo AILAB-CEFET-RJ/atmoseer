@@ -9,6 +9,7 @@ Retrieve GOES16 Data Script
   Example:
     python src/retrieve_goes16_data.py -p ABI-L2-DSIF -di 20200201 -df 20200201 -l -74.0 34.1 -34.8 5.5
 """
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 
 # Required modules
 
@@ -248,7 +249,7 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    data_dir = "./data/goes16/dsif/"
+    data_dir = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/dsif/')
     bucket_name = "noaa-goes16"
     s3_client = boto3.client("s3", config=Config(signature_version=UNSIGNED))
     main(sys.argv)

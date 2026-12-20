@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 # -----------------------------------------------------------------------------------------------------------
 # Agrometeorology Course - Demonstration: Normalized Difference Vegetation Index (NDVI) - Extract Values
 # Author: Diego Souza
@@ -26,8 +27,8 @@ from netCDF4 import Dataset  # Read / Write NetCDF4 files
 
 # -----------------------------------------------------------------------------------------------------------
 # Input and output directories
-input = "./data/goes16/Samples"
-output = "./data/goes16/Animation"
+input = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/Samples')
+output = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/Animation')
 
 # Desired extent
 extent = [-93.0, -60.00, -25.00, 15.00]  # Min lon, Min lat, Max lon, Max lat
@@ -287,7 +288,7 @@ while date_loop <= date_end:
     # Add a shapefile
     shapefile = list(
         shpreader.Reader(
-            "./data/natural_earth/ne_10m_admin_1_states_provinces.shp"
+            _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'natural_earth/ne_10m_admin_1_states_provinces.shp')
         ).geometries()
     )
     ax.add_geometries(

@@ -1,5 +1,18 @@
 import os
 
+DATA_ROOT = os.environ.get("ATMOSEER_DATA_DIR", "./data")
+DOWNLOADS_DIR = os.environ.get("ATMOSEER_DOWNLOADS_DIR", "./downloads")
+
+
+def data_path(*parts: str) -> str:
+    """Build a path below the configured data root."""
+    return os.path.join(DATA_ROOT, *parts)
+
+
+def _data_dir(key: str, *parts: str) -> str:
+    # Many existing callers concatenate filenames, so retain the separator.
+    return os.path.join(os.environ.get(key, data_path(*parts)), "")
+
 
 def _get_env(key: str, default: str) -> str:
     return os.getenv(key, default)
@@ -14,32 +27,32 @@ def _get_env_float(key: str, default: float) -> float:
 INMET_API_BASE_URL = _get_env("INMET_API_BASE_URL", "https://apitempo.inmet.gov.br")
 
 # Weather stations datasource directories
-WS_INMET_DATA_DIR = _get_env("WS_INMET_DATA_DIR", "./data/ws/inmet/")
-WS_ALERTARIO_DATA_DIR = _get_env("WS_ALERTARIO_DATA_DIR", "./data/ws/alertario/ws/")
-GS_ALERTARIO_DATA_DIR = _get_env("GS_ALERTARIO_DATA_DIR", "./data/ws/alertario/rain_gauge_era5_fused/")
-CEMADEN_DATA_DIR = _get_env("CEMADEN_DATA_DIR", ".data/ws/cemaden/")
+WS_INMET_DATA_DIR = _data_dir("WS_INMET_DATA_DIR", "ws", "inmet")
+WS_ALERTARIO_DATA_DIR = _data_dir("WS_ALERTARIO_DATA_DIR", "ws", "alertario", "ws")
+GS_ALERTARIO_DATA_DIR = _data_dir("GS_ALERTARIO_DATA_DIR", "ws", "alertario", "rain_gauge_era5_fused")
+CEMADEN_DATA_DIR = _data_dir("CEMADEN_DATA_DIR", "ws", "cemaden")
 
-SUMARE_DATA_DIR = _get_env("SUMARE_DATA_DIR", ".data/radar_sumare")
+SUMARE_DATA_DIR = _data_dir("SUMARE_DATA_DIR", "radar_sumare")
 # WS_GOES_DATA_DIR = "atmoseer/data/ws/goes16"
-GOES16_DATA_DIR = _get_env("GOES16_DATA_DIR", "./data/goes16/CMI/")
+GOES16_DATA_DIR = _data_dir("GOES16_DATA_DIR", "goes16", "CMI")
 
 # Directory to store the extracted features from GOES-16 data
-GOES16_FEATURES_DIR = _get_env("GOES16_FEATURES_DIR", "./data/goes16/features/")
+GOES16_FEATURES_DIR = _data_dir("GOES16_FEATURES_DIR", "goes16", "features")
 
 # Atmospheric sounding datasource directory
-NWP_DATA_DIR = _get_env("NWP_DATA_DIR", "./data/NWP/")
+NWP_DATA_DIR = _data_dir("NWP_DATA_DIR", "NWP")
 
 # Atmospheric sounding datasource directory
-AS_DATA_DIR = _get_env("AS_DATA_DIR", "./data/as/")
+AS_DATA_DIR = _data_dir("AS_DATA_DIR", "as")
 
 # GOES16/DSI directory
-DSI_DATA_DIR = _get_env("DSI_DATA_DIR", "./data/goes16/DSI")
+DSI_DATA_DIR = _data_dir("DSI_DATA_DIR", "goes16", "DSI")
 
 # GOES16/TPW directory
-TPW_DATA_DIR = _get_env("TPW_DATA_DIR", "./data/goes16/wsoi")
+TPW_DATA_DIR = _data_dir("TPW_DATA_DIR", "goes16", "wsoi")
 
 # Directory to store the train/val/test datasets for each weather station of interest
-DATASETS_DIR = _get_env("DATASETS_DIR", "./data/datasets/")
+DATASETS_DIR = _data_dir("DATASETS_DIR", "datasets")
 
 # Directory to store the generated models and their corresponding reports
 MODELS_DIR = _get_env("MODELS_DIR", "./models/")
@@ -93,7 +106,7 @@ ALERTARIO_WEATHER_STATION_IDS = (
     "sao_cristovao",  # **
 )
 
-WEBSIRENE_DATA_DIR = _get_env("WEBSIRENE_DATA_DIR", "./data/ws/websirene/")
+WEBSIRENE_DATA_DIR = _data_dir("WEBSIRENE_DATA_DIR", "ws", "websirene")
 
 WEBSIRENE_STATION_IDS = (
     "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", 

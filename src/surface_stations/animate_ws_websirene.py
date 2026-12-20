@@ -9,6 +9,7 @@ PYTHONPATH=src python3 src/surface_stations/animate_ws_websirene.py \
   --accum-field m15 \
   --output-html websirene_animation.html
 """
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 
 import argparse
 import sys
@@ -272,7 +273,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default="m5",
         help="Accumulation field to visualise (controls frame interval).",
     )
-    parser.add_argument("--data-dir", default="data/ws/full", help="Directory containing partitioned WebSirene data.")
+    parser.add_argument("--data-dir", default=_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', 'data'), 'ws/full'), help="Directory containing partitioned WebSirene data.")
     parser.add_argument("--output-html", default="websirene_animation.html", help="Output HTML path for the map.")
     parser.add_argument(
         "--transition-ms",

@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import os  # Miscellaneous operating system interfaces
 import sys
 from datetime import datetime, timedelta  # Basic Dates and time types
@@ -50,9 +51,9 @@ def store_file(product_name, yyyymmddhhmn, output, img, acum, extent, undef):
 # ------------------------------------------------------------------------------
 def download_data_for_a_day(yyyymmdd):
     # Input and output directories
-    input = "./data/goes16/Samples"
+    input = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/Samples')
     os.makedirs(input, exist_ok=True)
-    output = "./data/goes16/Output"
+    output = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/Output')
     os.makedirs(output, exist_ok=True)
 
     # Initial time and date

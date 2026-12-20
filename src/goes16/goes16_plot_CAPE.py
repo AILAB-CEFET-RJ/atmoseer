@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 # Training: Python and GOES-R Imagery: Script 17 - Level 2 Products (RRQPE) and Data Accumulation
 # -----------------------------------------------------------------------------------------------------------
 # Required modules
@@ -169,8 +170,8 @@ def plot_data_for_this_timestamp(
 
 
 if __name__ == "__main__":
-    temp_dir = "./data/goes16/temp"
-    output = "./data/goes16/Animation"
+    temp_dir = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/temp')
+    output = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/Animation')
 
     # Desired extent
     # extent = [-74.0, -34.1, -34.8, 5.5] # Min lon, Max lon, Min lat, Max lat

@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import pandas as pd
 import xarray as xr
 
@@ -84,13 +85,13 @@ def fuse_rain_gauge_and_era5(
 
 
 def fuse_rain_gauges_and_era5():
-    era5_filename = "./data/NWP/ERA5/RJ_1997_2023.nc"
+    era5_filename = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'NWP/ERA5/RJ_1997_2023.nc')
     ds_era5 = xr.open_dataset(era5_filename)
     time_min = ds_era5.time.min().values
     time_max = ds_era5.time.max().values
     print(f"Range of timestamps in the ERA5 data: [{time_min}, {time_max}]")
 
-    alertario_stations_filename = "./data/ws/alertario_stations.parquet"
+    alertario_stations_filename = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'ws/alertario_stations.parquet')
     df_alertario_stations = pd.read_parquet(alertario_stations_filename)
     for index, row in df_alertario_stations.iterrows():
         station_id = row["estacao_desc"]
@@ -98,14 +99,14 @@ def fuse_rain_gauges_and_era5():
         station_latitude = row["latitude"]
         station_longitude = row["longitude"]
         df_station = pd.read_parquet(
-            "./data/ws/alertario/rain_gauge/" + station_id + ".parquet"
+            _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'ws/alertario/rain_gauge/') + station_id + ".parquet"
         )
         df_fusion_result = fuse_rain_gauge_and_era5(
             df_station, station_latitude, station_longitude, ds_era5
         )
         assert not df_fusion_result.isnull().values.any().any()
         df_fusion_result.to_parquet(
-            "./data/ws/alertario/rain_gauge_era5_fused/" + station_id + ".parquet"
+            _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'ws/alertario/rain_gauge_era5_fused/') + station_id + ".parquet"
         )
 
 

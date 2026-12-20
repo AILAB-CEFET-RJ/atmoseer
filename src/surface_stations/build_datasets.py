@@ -349,7 +349,7 @@ def add_features_from_user_specified_data_sources(
             end="",
         )
         df_lightning = pd.read_parquet(
-            f"data/parquet_files/glm_{station_id}_preprocessed_file.parquet"
+            globals.data_path("parquet_files", f"glm_{station_id}_preprocessed_file.parquet")
         )
         df_lightning_filtered = get_goes16_data_for_weather_station(df_lightning)
         print(df_lightning_filtered.isnull().sum())

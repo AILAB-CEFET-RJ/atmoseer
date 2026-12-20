@@ -1,3 +1,4 @@
+import os as _atmoseer_os  # Configurable data root for legacy paths.
 import os  # Miscellaneous operating system interfaces
 from datetime import datetime  # Basic Dates and time types
 
@@ -87,7 +88,7 @@ def get_rrqpe_series(folder_path):
 
 
 if __name__ == "__main__":
-    folder_path = "./data/goes16/Output"
+    folder_path = _atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/Output')
     print(folder_path)
     series = get_rrqpe_series(folder_path)
     df = dictionary_to_dataframe(series)
@@ -95,4 +96,4 @@ if __name__ == "__main__":
         f"Extracted series has {df.shape[0]} points, from {min(df.index)} to {max(df.index)}."
     )
     print(df.head())
-    df.to_csv("./data/goes16/rrqpe.csv")
+    df.to_csv(_atmoseer_os.path.join(_atmoseer_os.environ.get('ATMOSEER_DATA_DIR', './data'), 'goes16/rrqpe.csv'))
