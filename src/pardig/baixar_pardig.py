@@ -72,7 +72,14 @@ RECORTE_PADRAO = (
     ERA5_LESTE + ERA5_RES / 2,
 )
 
-RAIZ_PADRAO = Path(os.environ.get("PARDIG_RAIZ", ".")).resolve()
+def raiz_padrao() -> Path:
+    """PARDIG_RAIZ, ou <ATMOSEER_DATA_DIR>/pardig (padrao ./data/pardig, ignorado pelo git)."""
+    if os.environ.get("PARDIG_RAIZ"):
+        return Path(os.environ["PARDIG_RAIZ"]).resolve()
+    return (Path(os.environ.get("ATMOSEER_DATA_DIR", "./data")) / "pardig").resolve()
+
+
+RAIZ_PADRAO = raiz_padrao()
 
 
 def log(msg: str) -> None:
@@ -422,7 +429,7 @@ def main(argv=None) -> int:
         "--raiz",
         type=Path,
         default=RAIZ_PADRAO,
-        help="onde gravar (padrao: diretorio atual ou PARDIG_RAIZ)",
+        help="onde gravar (padrao: PARDIG_RAIZ, ou $ATMOSEER_DATA_DIR/pardig, ou ./data/pardig)",
     )
     p.add_argument(
         "--dry-run", action="store_true", help="so mostra o que seria baixado"

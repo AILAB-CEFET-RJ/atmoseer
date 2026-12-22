@@ -137,3 +137,13 @@ def test_mudar_o_recorte_na_mesma_pasta_e_barrado(tmp_path):
     P.conferir_recorte(tmp_path, P.Recorte(*P.RECORTE_PADRAO))  # mesmo recorte: ok
     with pytest.raises(SystemExit):
         P.conferir_recorte(tmp_path, P.Recorte(-22, -23, -44, -43))
+
+
+def test_pasta_padrao_segue_atmoseer_data_dir(monkeypatch, tmp_path):
+    monkeypatch.delenv("PARDIG_RAIZ", raising=False)
+    monkeypatch.setenv("ATMOSEER_DATA_DIR", str(tmp_path))
+    assert P.raiz_padrao() == (tmp_path / "pardig").resolve()
+    monkeypatch.delenv("ATMOSEER_DATA_DIR")
+    assert P.raiz_padrao() == Path("data/pardig").resolve()
+    monkeypatch.setenv("PARDIG_RAIZ", str(tmp_path / "outra"))
+    assert P.raiz_padrao() == (tmp_path / "outra").resolve()

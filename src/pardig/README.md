@@ -44,7 +44,9 @@ python src/pardig/baixar_pardig.py --status
 python src/pardig/baixar_pardig.py --recorte -22.9 -22.9 -43.2 -43.2 --raiz dados-ponto
 ```
 
-Os dados vão para o diretório atual; use `--raiz <dir>` ou `PARDIG_RAIZ=<dir>` para mudar.
+Os dados vão para `$ATMOSEER_DATA_DIR/pardig` (sem a variável, `./data/pardig`, que o git
+ignora), seguindo a convenção de pastas do repositório. Para mudar, use `--raiz <dir>` ou
+`PARDIG_RAIZ=<dir>`.
 
 | etapa | saída | conteúdo |
 |---|---|---|
