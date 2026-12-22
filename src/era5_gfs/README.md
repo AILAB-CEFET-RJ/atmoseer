@@ -82,7 +82,21 @@ python src/era5_gfs/baixar_era5.py --anos 2020 --meses 1 --vars cape cin tcwv vi
 python src/era5_gfs/conferir_edh_x_cds.py     # usa era5-bruto/_gabarito_cds/ (arquivos do CDS)
 ```
 
-## GFS (`baixar_gfs.py`)
+## GFS
+
+São dois scripts:
+
+| script | para quê | saída |
+|---|---|---|
+| `baixar_gfs.py` | **histórico**: série horária contínua, mês a mês, desde fev/2021 | `gfs-bruto/<conjunto>/<var>/RJ_<ano>_<mes>.nc` |
+| `baixar_gfs_tempo_real.py` | **tempo real**: cada rodada nova, assim que sai, com os prazos de 1 a 24 h | `gfs-tempo-real/<conjunto>/<var>/RJ_<AAAAMMDD>_<HH>z.nc` |
+
+O histórico serve para treinar ou avaliar com uma série contínua. O de tempo real guarda a
+previsão como ela estava disponível na hora, para comparar com a previsão do nosso modelo:
+uma previsão feita às 14 UTC só podia usar a rodada das 06 (a das 12 sai por volta das 16),
+com prazos de 8 a 13 h, e não a série "mais recente" do histórico.
+
+### Histórico (`baixar_gfs.py`)
 
 O script baixa o GFS 0,25° de hora em hora pelo [Herbie](https://herbie.readthedocs.io),
 do arquivo do AWS, que começa em fev/2021. A saída vai para
@@ -104,6 +118,34 @@ python src/era5_gfs/baixar_gfs.py --estimar                  # volume a transfer
 python src/era5_gfs/baixar_gfs.py --anos 2022 --meses 1      # um mês de teste
 python src/era5_gfs/baixar_gfs.py --status
 ```
+
+### Tempo real (`baixar_gfs_tempo_real.py`)
+
+A cada passada, procura as rodadas (00, 06, 12, 18 UTC) das últimas 48 h que ainda não têm
+arquivo e baixa as que já foram publicadas por inteiro (o GFS leva de 3,5 a 5 h para sair).
+Cada arquivo tem a dimensão `prazo` (1..24 h) e a coordenada `valid_time`. Rodar de novo não
+repete nada, e uma parada de até 48 h é recuperada sozinha (`--horas-atras` aumenta a janela).
+
+* Por padrão baixa só a chuva (`tp`), ~1,5 min por rodada. `--vars` aceita qualquer variável
+  do catálogo (`--vars todas` transfere ~1,5 GB por rodada).
+* Só uma cópia roda por pasta (`gfs-tempo-real/_rodando.pid`); uma segunda sai avisando.
+* Cada tentativa fica em `gfs-tempo-real/_registro.jsonl`, com o motivo das falhas.
+
+```bash
+python src/era5_gfs/baixar_gfs_tempo_real.py              # uma passada e sai
+python src/era5_gfs/baixar_gfs_tempo_real.py --status
+```
+
+Para deixar rodando, por exemplo no nó de entrada do Santos Dumont:
+
+```bash
+export ERA5_RAIZ=/caminho/dos/dados          # onde gravar (padrão: diretório atual)
+nohup python -u src/era5_gfs/baixar_gfs_tempo_real.py --continuo > gfs_tempo_real.log 2>&1 &
+tail -f gfs_tempo_real.log                   # uma linha de resumo a cada 15 min
+```
+
+Se o processo cair (reinício do nó, por exemplo), basta rodar o mesmo comando: ele busca as
+rodadas que faltaram nas últimas 48 h.
 
 ## Testes
 

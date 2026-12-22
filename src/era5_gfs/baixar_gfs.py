@@ -1,5 +1,8 @@
 #!/usr/bin/env python
-"""Baixa o GFS 0,25 grau, de hora em hora, no MESMO formato do ERA5.
+"""Baixa a serie HISTORICA do GFS 0,25 grau, de hora em hora, no MESMO formato do ERA5.
+
+(Para guardar cada rodada nova assim que sai, com todos os prazos, use
+baixar_gfs_tempo_real.py.)
 
 Saida: gfs-bruto/<conjunto>/<var>/RJ_<ano>_<mes>.nc -- mesma grade 9 x 11,
 mesmos nomes curtos e MESMAS UNIDADES do era5-bruto/. Assim um modelo treinado
@@ -101,7 +104,7 @@ CATALOGO = [
     VarGFS("vo",   "pressure", "vo",   f":ABSV:{NIV}:", nota="vorticidade absoluta - f"),
     VarGFS("pv",   "pressure", "ausente", nota="GFS nao publica PV em niveis de pressao"),
     VarGFS("cc",   "pressure", "ausente", nota="GFS nao publica cobertura por nivel"),
-    VarGFS("clwc", "pressure", "inst", f":CLMR:{NIV}:", nota="razao de mistura"),
+    VarGFS("clwc", "pressure", "inst", f":CLWMR:{NIV}:", nota="razao de mistura"),
     VarGFS("ciwc", "pressure", "inst", f":ICMR:{NIV}:", nota="razao de mistura"),
     VarGFS("crwc", "pressure", "inst", f":RWMR:{NIV}:", nota="razao de mistura"),
     VarGFS("cswc", "pressure", "inst", f":SNMR:{NIV}:", nota="razao de mistura"),
@@ -207,12 +210,12 @@ def _campo(h, busca: str, nivel: bool):
 def ler_rodada(rodada: str, leads: list[int], vars_: list[str], tmp: str) -> dict:
     """Roda num PROCESSO separado (eccodes nao e thread-safe).
 
-    Devolve {(curto, conjunto, hora_valida_iso): ndarray} e {curto: erro} para
+    vars_ vem como "conjunto|curto". Devolve {(curto, conjunto, hora_valida_iso): ndarray} e {chave: erro} para
     o que falhou. Uma variavel que falha nao impede as outras.
     """
     from herbie import Herbie
 
-    cat = {(v.curto, v.conjunto): v for v in CATALOGO}
+    cat = {(v.conjunto, v.curto): v for v in CATALOGO}
     pedidas = [cat[k] for k in (tuple(x.split("|")) for x in vars_)]
     c0 = pd.Timestamp(rodada)
     saida, erros = {}, {}
@@ -299,7 +302,7 @@ def baixar_mes(raiz: Path, reg, ano: int, mes: int, vars_: list[VarGFS], workers
                     try:
                         res = f.result()
                     except Exception as exc:                              # noqa: BLE001
-                        erros_mes[fut[f]] = f"{type(exc).__name__}: {exc}"[:300]
+                        erros_mes[f"{fut[f]} *"] = f"{type(exc).__name__}: {exc}"[:300]
                         continue
                     campos.update(res["campos"])
                     for k, e in res["erros"].items():
@@ -455,7 +458,10 @@ def main(argv=None) -> int:
     for ano, mes in pend:
         print(f"\n=== {ano}-{mes:02d} ===", flush=True)
         baixar_mes(a.raiz, reg, ano, mes, vars_, a.workers)
-    return 0
+    faltou = [(v.curto, an, m) for an, m in pend for v in vars_ if not caminho(a.raiz, v, an, m).exists()]
+    if faltou:
+        print(f"\n{len(faltou)} arquivo(s) nao foram gerados (motivos em {DIR_GFS}/_registro.jsonl)")
+    return 1 if faltou else 0
 
 
 if __name__ == "__main__":
