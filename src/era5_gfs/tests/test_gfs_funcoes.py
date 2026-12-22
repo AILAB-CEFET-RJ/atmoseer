@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+import xarray as xr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -128,3 +129,38 @@ def test_toda_variavel_do_era5_esta_no_catalogo_gfs():
 def test_periodo_comeca_no_arquivo_do_aws():
     p = G.periodo(None, None)
     assert p[0] >= G.INICIO_ARQUIVO and p[-1] == C.ULTIMO_MES
+
+
+# ------------------------------------------------- download com Herbie falso
+class _HerbieFalso:
+    def __init__(self, rodada, fxx, **_):
+        self.fxx, self.grib = fxx, "falso.grib2"
+
+
+def test_chaves_do_baixar_mes_sao_aceitas_por_ler_rodada(monkeypatch, tmp_path):
+    """baixar_mes manda 'conjunto|curto'; ja houve inversao da ordem e nada era baixado."""
+    monkeypatch.setitem(sys.modules, "herbie", type("m", (), {"Herbie": _HerbieFalso}))
+    # acumulado do balde cresce 1 mm por hora -> cada hora isolada vale 1 mm = 1e-3 m
+    monkeypatch.setattr(G, "_campo", lambda h, busca, nivel: xr.DataArray(np.full((9, 11), float(h.fxx))))
+    r = G.ler_rodada("2022-02-15T12:00:00", [1, 2, 6], ["single|tp"], str(tmp_path))
+    assert r["erros"] == {}
+    assert set(r["campos"]) == {("tp", "single", f"2022-02-15T{h}:00:00") for h in (13, 14, 18)}
+    for v in r["campos"].values():
+        np.testing.assert_allclose(v, 1e-3, rtol=1e-6)
+
+
+def test_erro_no_processo_aparece_no_registro_e_no_codigo_de_saida(monkeypatch, tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    def quebra(*_):
+        raise RuntimeError("quebrou de proposito")
+    monkeypatch.setattr(G, "ler_rodada", quebra)
+    monkeypatch.setattr(G, "ProcessPoolExecutor", ThreadPoolExecutor)
+    assert G.main(["--anos", "2022", "--meses", "2", "--vars", "tp", "--raiz", str(tmp_path)]) == 1
+    assert "quebrou de proposito" in (tmp_path / G.DIR_GFS / "_registro.jsonl").read_text()
+
+
+def test_agua_liquida_usa_o_nome_do_gfs():
+    """No .idx do GFS a razao de mistura de agua liquida e CLWMR (nao CLMR)."""
+    linha = pd.Series([":CLWMR:850 mb:6 hour fcst:"])
+    assert linha.str.contains(G.busca_no_prazo(gfs("clwc", "pressure"), 6), regex=True).all()
